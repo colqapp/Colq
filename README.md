@@ -73,7 +73,8 @@ User -> Client -> WAF(Cloud Flare) -> LB -> API Gateway(Springboot Cloud) -> BFF
 
 ---
 ### 인증인가 전략
-- 외부에서는 Session기반 인증. API Gateway가 Redis 세션스토어를 이용하여 세션 검증후 내부용 JWT생성후 내부 MSA끼리는 JWT로 인증. Stateless와 Zero trust전략을 동시에 가짐.
+- ~~외부에서는 Session기반 인증. API Gateway가 Redis 세션스토어를 이용하여 세션 검증후 내부용 JWT생성후 내부 MSA끼리는 JWT로 인증. Stateless와 Zero trust전략을 동시에 가짐.~~
+- 하이브리드형 세션-JWT사용시 게이트웨이가 세션 조회, JWT생성으로 부하 가능성, 그리고 Auth단, Gateway사이에서의 Session Store 책임 분리가 너무 모호하고 안됨. 그러므로 Full-JWT방식으로 바꿈. Refresh Token 사용
 ---
 ### 보안 전략
 - CloudFlare를 WAF단으로 사용해 DOS공격 방어.내부에서는 JWT를 사용해 Zero trust전략을 통하여 보안 이점. 외부에서는 Session사용해 보안 강화
